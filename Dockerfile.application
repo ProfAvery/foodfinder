@@ -1,0 +1,10 @@
+FROM node:18-alpine
+
+WORKDIR /home/node/code/foodfinder-application
+
+ENV HOST=0.0.0.0 \
+    CHOKIDAR_USEPOLLING=true \
+    CHOKIDAR_INTERVAL=100
+
+COPY code/foodfinder-application/package*.json ./
+RUN npm install
