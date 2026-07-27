@@ -48,6 +48,7 @@ export const getStaticProps: GetStaticProps = async () => {
         // the props will be received by the page component
         props: {
             data: { locations: JSON.stringify(locations) },
+            revalidate: 10 * 60, // every 10 minutes, re-generate the page
         },
     };
 };

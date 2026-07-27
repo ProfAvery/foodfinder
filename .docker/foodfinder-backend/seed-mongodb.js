@@ -408,4 +408,7 @@ db.locations.insert([
     },
 ]);
 
+db.locations.createIndex({ on_wishlist: 1 });
+db.locations.createIndex({ location_id: 1 });
+
 print("Completed seeding MongoDB!");

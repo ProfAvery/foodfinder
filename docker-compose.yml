@@ -43,7 +43,7 @@ services:
         depends_on:
             - backend
         user: ${MY_USER}
-        command: "npm run dev"
+        command: "npm start"
 
     # front end testing with jest
     jest:
