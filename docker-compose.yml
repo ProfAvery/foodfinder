@@ -33,16 +33,9 @@ services:
         # configure ports, map the container port to the host’s. the application listens to port 3000 (container) and is available at localhost:3000 (host) 
         ports:
             - "3000:3000"
-        # sync files between host and container
-        volumes:
-            # map current directory to the working directory
-            - ./code:/home/node/code
-            # prevent the bind mount above from hiding node_modules installed while building the image.
-            - /home/node/code/foodfinder-application/node_modules
         # this container depends on a running backend container
         depends_on:
             - backend
-        user: ${MY_USER}
         command: "npm start"
 
     # front end testing with jest
