@@ -7,6 +7,10 @@ const createJestConfig = nextJest({
 const customJestConfig = {
     moduleDirectories: ["node_modules", "<rootDir>/"],
     testEnvironment: "jest-environment-jsdom",
+    // exclude smoke tests from the default test suite
+    testPathIgnorePatterns: [
+        "<rootDir>/__tests__/smoke/",
+    ],
 };
 
 module.exports = createJestConfig(customJestConfig);

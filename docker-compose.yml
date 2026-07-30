@@ -42,7 +42,7 @@ services:
     jest:
         # name the container to find it later
         container_name: foodfinder-jest
-        image: node:lts-alpine
+        image: node:lts
         # configure working directory for running the jest
         working_dir: /home/node/code/foodfinder-application
         volumes:
@@ -51,11 +51,13 @@ services:
         # this container depends on a running backend container
         depends_on:
             - backend
+            - application
         environment:
             - NODE_ENV=test
+            - BASE_URL=http://application:3000
         # keep container alive for installing next.js
         tty: true
-        command: "npm run testWatch"
+        command: "npm run test:container"
 # configure data and node modules as shared volumes 
 volumes:
     mongodb_data_container:

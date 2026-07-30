@@ -8,7 +8,9 @@
         "start": "next start",
         "lint": "next lint",
         "test": "jest ",
-        "testWatch": "jest --watchAll"
+        "test:smoke": "jest --config jest.smoke.config.js --runInBand",
+        "testWatch": "jest --watchAll",
+        "test:container": "npm run test:smoke && npm run testWatch"
     },
     "dependencies": {
         "@apollo/server": "^4.3.0",
