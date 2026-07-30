@@ -24,6 +24,7 @@ const LocationDetail = (props: PropsInterface): React.JSX.Element => {
     const userId = session?.user.fdlst_private_userId;
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setOnWishlist(
             userId && location.on_wishlist.includes(userId) ? true : false
         );

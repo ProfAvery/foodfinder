@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import logo from "/public/assets/logo.svg";
+import logo from "../../../public/assets/logo.svg";
 import styles from "./index.module.css";
 
 const Logo = (): React.JSX.Element => {
