@@ -14,7 +14,7 @@ interface WishlistInterface {
     userId: string;
 }
 
-const LocationDetail = (props: PropsInterface): JSX.Element => {
+const LocationDetail = (props: PropsInterface): React.JSX.Element => {
     let location: LocationType = props.location;
 
     const { data: session } = useSession();

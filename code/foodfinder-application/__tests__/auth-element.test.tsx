@@ -15,7 +15,7 @@ describe("The Auth Element", () => {
         });
 
         render(<AuthElement />);
-        expect(screen.getByText("Sign in"));
+        expect(screen.getByText("Sign in")).toBeTruthy();
     });
 
     it("renders the greeting correctly when signed in", async () => {
@@ -30,7 +30,7 @@ describe("The Auth Element", () => {
         });
 
         render(<AuthElement />);
-        expect(screen.getByText("test user"));
+        expect(screen.getByText("test user")).toBeTruthy();
     });
 
     it("renders the Sign out button correctly when signed in", async () => {
@@ -45,7 +45,7 @@ describe("The Auth Element", () => {
         });
 
         render(<AuthElement />);
-        expect(screen.getByText("Sign out"));
+        expect(screen.getByText("Sign out")).toBeTruthy();
     });
 
     it("renders the wish list button correctly when signed in", async () => {
@@ -60,6 +60,6 @@ describe("The Auth Element", () => {
         });
 
         render(<AuthElement />);
-        expect(screen.getByText("Your wish list"));
+        expect(screen.getByText("Your wish list")).toBeTruthy();
     });
 });

@@ -1,4 +1,4 @@
-import { act, render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { useSession } from "next-auth/react";
 import Header from "components/header";
 
@@ -9,11 +9,13 @@ describe("The Header component", () => {
             data: { user: {} },
             status: "unauthenticated",
         });
-        let container: HTMLElement | undefined = undefined;
-        await act(async () => {
-            container = render(<Header />).container;
-        });
-        expect(container).toMatchSnapshot();
+
+        render(<Header />);
+
+        expect(
+            screen.getByRole("img", { name: "Logo: Food Finder" })
+        ).toBeTruthy();
+        expect(screen.getByText("Sign in")).toBeTruthy();
     });
 
     it("renders unchanged when logged in", async () => {
@@ -26,10 +28,14 @@ describe("The Header component", () => {
             },
             status: "authenticated",
         });
-        let container: HTMLElement | undefined = undefined;
-        await act(async () => {
-            container = render(<Header />).container;
-        });
-        expect(container).toMatchSnapshot();
+
+        render(<Header />);
+
+        expect(
+            screen.getByRole("img", { name: "Logo: Food Finder" })
+        ).toBeTruthy();
+        expect(screen.getByText("test user")).toBeTruthy();
+        expect(screen.getByText("Your wish list")).toBeTruthy();
+        expect(screen.getByText("Sign out")).toBeTruthy();
     });
 });

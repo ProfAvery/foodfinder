@@ -10,7 +10,7 @@ interface PropsInterface {
     location: LocationType;
 }
 
-const LocationsListItem = (props: PropsInterface): JSX.Element => {
+const LocationsListItem = (props: PropsInterface): React.JSX.Element => {
     const location = props.location;
     return (
         <>
