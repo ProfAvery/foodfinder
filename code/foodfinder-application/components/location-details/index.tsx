@@ -21,12 +21,13 @@ const LocationDetail = (props: PropsInterface): JSX.Element => {
     const [onWishlist, setOnWishlist] = useState<Boolean>(false);
     const [loading, setLoading] = useState<Boolean>(false);
 
+    const userId = session?.user.fdlst_private_userId;
+
     useEffect(() => {
-        let userId = session?.user.fdlst_private_userId;
         setOnWishlist(
             userId && location.on_wishlist.includes(userId) ? true : false
         );
-    }, [session]);
+    }, [userId, location.on_wishlist]);
 
     const wishlistAction = (props: WishlistInterface) => {
         const { locationId, userId } = props;

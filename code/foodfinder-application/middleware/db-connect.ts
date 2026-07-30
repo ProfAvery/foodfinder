@@ -6,6 +6,8 @@
 // the mongoose module in node_modules.
 // node_modules are globally resolved.
 import mongoose, { ConnectOptions } from "mongoose";
+mongoose.set("strictQuery", true);
+
 // get the connection string from the environment vars
 
 const MONGO_URI = process.env.MONGO_URI || "";
