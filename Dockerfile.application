@@ -1,4 +1,4 @@
-FROM node:lts-alpine
+FROM node:lts
 
 RUN mkdir -p /home/node/code/foodfinder-application \
     && chown -R node:node /home/node/code
