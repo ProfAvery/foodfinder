@@ -86,3 +86,6 @@ graphql_schema.json
 # OpenNext
 .open-next/
 .wrangler/
+
+# Repomix
+repomix-output.xml
