@@ -13,7 +13,7 @@ services:
             MONGO_INITDB_DATABASE: foodfinder
         # configure ports, the mongoDB should be available at localhost:27017
         ports:
-            - 27017:27017
+            - "127.0.0.1:27017:27017"
         # sync files between host and container
         volumes:
             # map seed script
@@ -25,6 +25,10 @@ services:
     application:
         # name the container to find it later
         container_name: foodfinder-application
+        env_file:
+            - ./code/foodfinder-application/.env.local
+        environment:
+            - MONGO_URI=mongodb://backend:27017/foodfinder
         build:
             context: .
             dockerfile: Dockerfile.application
